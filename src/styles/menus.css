@@ -1,0 +1,41 @@
+
+.game-overlay,
+.pause-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #080b14dc;
+  text-align: center;
+  backdrop-filter: blur(5px);
+}
+
+.overlay-content {
+  width: min(420px, 100%);
+}
+
+.overlay-content h2,
+.pause-overlay h2 {
+  font-size: clamp(20px, 4vw, 34px);
+  letter-spacing: 2px;
+}
+
+.overlay-content p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.overlay-content .primary-button,
+.pause-overlay .primary-button {
+  max-width: 220px;
+  margin-top: 12px;
+}
+
+.pause-overlay {
+  z-index: 2;
+}
+
+.pause-overlay h2 {
+  color: var(--accent-light);
+}
