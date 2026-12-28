@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Mayhem Unleashed - Enter the arena. Play manually or activate AI Autopilot."
+  >
+
+  <meta name="theme-color" content="#090b12">
+
+  <title>Mayhem Unleashed</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+
+<body>
+  <div id="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">M</span>
+        <div>
+          <h1>MAYHEM UNLEASHED</h1>
+          <p>ARENA COMBAT PROTOTYPE</p>
+        </div>
+      </div>
+
+      <div class="topbar-status">
+        <span class="status-dot"></span>
+        SYSTEM READY
+      </div>
+    </header>
+
+    <main class="main-layout">
+
+      <section class="game-section">
+
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">COMBAT SIMULATION</p>
+            <h2>THE ARENA</h2>
+          </div>
+
+          <div class="wave-display">
+            <span>WAVE</span>
+            <strong id="waveValue">01</strong>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas
+            id="gameCanvas"
+            width="960"
+            height="540"
+            aria-label="Mayhem Unleashed game arena"
+          ></canvas>
+
+          <div id="gameOverlay" class="game-overlay">
+            <div class="overlay-content">
+              <p class="eyebrow">WELCOME TO THE ARENA</p>
+              <h2>READY FOR MAYHEM?</h2>
+              <p>
+                Choose your control mode and enter the simulation.
+              </p>
+              <button id="startGameBtn" class="primary-button">
+                ENTER ARENA
+              </button>
+            </div>
+          </div>
+
+          <div id="pauseOverlay" class="pause-overlay hidden">
+            <h2>PAUSED</h2>
+            <button id="resumeGameBtn" class="primary-button">
+              RESUME
+            </button>
+          </div>
+        </div>
+
+        <div class="game-footer">
+          <span id="gameStatus">WAITING FOR PLAYER</span>
+          <span>FPS: <strong id="fpsValue">0</strong></span>
+        </div>
+
+      </section>
+
+      <aside class="control-panel">
+
+        <section class="panel-card">
+          <p class="eyebrow">CONTROL SYSTEM</p>
+          <h2>PLAY MODE</h2>
+
+          <div class="mode-buttons">
+            <button
+              id="manualModeBtn"
+              class="mode-button active"
+              type="button"
+            >
+              MANUAL
+            </button>
+
+            <button
+              id="autoModeBtn"
+              class="mode-button"
+              type="button"
+            >
+              AI AUTOPILOT
+            </button>
+          </div>
+
+          <div class="mode-description" id="modeDescription">
+            Control your character using keyboard or touch.
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <p class="eyebrow">AUTOPILOT SETTINGS</p>
+          <h2>AI DIFFICULTY</h2>
+
+          <select id="difficultySelect">
+            <option value="easy">EASY</option>
+            <option value="pro" selected>PRO</option>
+            <option value="godlike">GODLIKE</option>
+          </select>
+
+          <div class="ai-status">
+            <span>AI STATUS</span>
+            <strong id="aiStatus">STANDBY</strong>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <p class="eyebrow">PLAYER INFORMATION</p>
+          <h2>COMBAT HUD</h2>
+
+          <div class="stat-row">
+            <span>HEALTH</span>
+            <strong id="healthValue">100</strong>
+          </div>
+
+          <div class="stat-bar">
+            <div id="healthBar" class="stat-fill health-fill"></div>
+          </div>
+
+          <div class="stat-row">
+            <span>SCORE</span>
+            <strong id="scoreValue">000000</strong>
+          </div>
+
+          <div class="stat-row">
+            <span>ELIMINATIONS</span>
+            <strong id="eliminationValue">0</strong>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <p class="eyebrow">SYSTEM ACTIONS</p>
+
+          <button id="pauseGameBtn" class="secondary-button" type="button">
+            PAUSE GAME
+          </button>
+
+          <button id="restartGameBtn" class="secondary-button" type="button">
+            RESTART GAME
+          </button>
+        </section>
+
+      </aside>
+
+    </main>
+
+    <footer class="site-footer">
+      MAYHEM UNLEASHED
+      <span>BUILT FOR THE ARENA</span>
+    </footer>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
