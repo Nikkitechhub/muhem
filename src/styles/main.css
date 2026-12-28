@@ -1,0 +1,134 @@
+
+@import url("./layout.css");
+@import url("./hud.css");
+@import url("./menus.css");
+
+:root {
+  font-family: "Rajdhani", sans-serif;
+  color: #f4f5fa;
+  background: #090b12;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --background: #090b12;
+  --panel: #121622;
+  --panel-light: #191f2d;
+  --accent: #ff5a36;
+  --accent-light: #ff8a48;
+  --text: #f4f5fa;
+  --muted: #8b93a6;
+  --border: #272e40;
+  --success: #4ce0a0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -20%, #222a42 0%, transparent 55%),
+    var(--background);
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.eyebrow {
+  color: var(--accent-light);
+  font-family: "Orbitron", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2 {
+  font-family: "Orbitron", sans-serif;
+}
+
+.primary-button,
+.secondary-button {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-family: "Orbitron", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: 160ms ease;
+}
+
+.primary-button {
+  color: white;
+  background: linear-gradient(120deg, #ff4934, #ff853f);
+  border: 0;
+  box-shadow: 0 5px 22px #ff5a3630;
+}
+
+.primary-button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.secondary-button {
+  margin-top: 8px;
+  color: var(--text);
+  background: #202738;
+  border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+  border-color: var(--accent);
+  background: #292f40;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 22px 0;
+  color: var(--muted);
+  font-family: "Orbitron", sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
